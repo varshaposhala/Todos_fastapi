@@ -1413,6 +1413,7 @@ dependencies = [
     { name = "bcrypt" },
     { name = "fastapi", extra = ["standard"] },
     { name = "passlib", extra = ["bcrypt"] },
+    { name = "python-multipart" },
     { name = "sqlalchemy" },
 ]
 
@@ -1421,6 +1422,7 @@ requires-dist = [
     { name = "bcrypt", specifier = "==4.0.1" },
     { name = "fastapi", extras = ["standard"], specifier = ">=0.168.4" },
     { name = "passlib", extras = ["bcrypt"], specifier = ">=1.9.6" },
+    { name = "python-multipart", specifier = ">=0.0.37" },
     { name = "sqlalchemy", specifier = ">=2.1.10" },
 ]
 
