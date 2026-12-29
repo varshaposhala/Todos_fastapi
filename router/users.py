@@ -9,7 +9,8 @@ from .auth import get_current_user
 from passlib.context import CryptContext
 bcrypt_context=CryptContext(schemes=['bcrypt'],deprecated='auto')
 class user_request(BaseModel):
-    hashed_password:str
+    old_password:str
+    new_password:str
 router=APIRouter(
       prefix='/user',
         tags=['user']
@@ -39,7 +40,9 @@ def update_password(user:user_dependency,db:db_dependency,userrequest:user_reque
     user_model=db.query(Users).filter(Users.id==user.get('id')).first()
     if user_model is None:
         raise HTTPException(status_code=400,detail="no content")
-    user_model.hashed_password=bcrypt_context.hash(userrequest.hashed_password)
+    if not bcrypt_context.verify(userrequest.old_password,user_model.hashed_password):
+        raise HTTPException(status_code=status.HTTP_203_NON_AUTHORITATIVE_INFORMATION,detail="not correct password")
+    user_model.hashed_password=bcrypt_context.hash(userrequest.new_password)
     db.add(user_model)
     db.commit()
 
