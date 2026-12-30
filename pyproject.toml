@@ -8,6 +8,8 @@ dependencies = [
     "bcrypt==4.0.1",
     "fastapi[standard]>=0.168.4",
     "passlib[bcrypt]>=1.9.6",
+    "psycopg2[binary]>=2.9.13",
+    "psycopg[binary]>=3.3.11",
     "python-jose[cryptography]>=3.5.0",
     "python-multipart>=0.0.37",
     "sqlalchemy>=2.1.10",
