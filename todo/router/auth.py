@@ -3,11 +3,10 @@ from datetime import datetime, timedelta, timezone
 from  fastapi import APIRouter,Depends, HTTPException
 from starlette import status
 from pydantic import BaseModel
-from models import Users
 from passlib.context import CryptContext
 from sqlalchemy.orm import Session
-from models import Users
-from database import SessionLocal
+from ..models import Users
+from ..database import SessionLocal
 from typing import Annotated
 from fastapi.security import OAuth2PasswordRequestForm,OAuth2PasswordBearer
 from jose import JWTError, jwt
